@@ -1,0 +1,19 @@
+flowchart TD
+    A([Start level]) --> B[Compute need]
+    B --> C{Loop i 0..N-1}
+    C --> D[Check used i]
+    D --> E{Is used}
+    E -->|Yes| C
+    E -->|No| F{Fits normal}
+    F -->|Yes| G[Push normal and set used true]
+    F -->|No| H{Fits flipped}
+    H -->|Yes| I[Push flipped and set used true]
+    H -->|No| C
+    G --> J{Recurse}
+    I --> J
+    J -->|Success| Z[[Return true]]
+    J -->|Fail| K[Pop last and set used false]
+    K --> C
+    C --> L{More candidates}
+    L -->|Yes| C
+    L -->|No| M[[Return false]]
